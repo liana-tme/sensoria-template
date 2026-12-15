@@ -51,7 +51,7 @@ The template has two kinds. Ask which one the buyer wants (show them Home for th
 - Values from `src/styles/tokens.css`: colours, spacing, radii, blur, motion, breakpoints. Never a `#hex`, a `px` number or an arbitrary `[…]` class in a section or component. If a value is missing, add a **named** token to `tokens.css` (with a comment and phone / tablet / desktop values) — but only when it follows Sensoria's scale. If it doesn't, ask the buyer (§8).
 - Type styles `type-*` only (list in `tokens.css` and `core/components.md`). Never a new font or font size outside them.
 - Links in text: `text-link`. Every link must lead somewhere real — never `#`.
-- Icons from `Icon` (the Sensoria line set). Need one that is missing? Add it in the same style (24-unit box, round caps, same stroke) and say so in the report.
+- Icons from `Icon` (the Sensoria line set, Phosphor / Lucide based — see `src/components/Icon/LICENSES.md`). Need one that is missing? Add it in the same style (24-unit box, round caps, same stroke) and say so in the report.
 - Ready details: `Button`, `Tag`, `Reveal`, `WordReveal`, `ParallaxImage`, `PostCard`, `VideoCard`, `Ticker`, `Counter`, `BeforeAfter`, the form parts in `src/components/Form`, `Principles` (icon cards), … (full list in `core/components.md`).
 
 **Looks — what makes it Sensoria**
@@ -59,7 +59,7 @@ The template has two kinds. Ask which one the buyer wants (show them Home for th
 - Sections: max `section` wide incl. `section-x` padding, `section-y` top and bottom, `section-gap` between blocks; the tag-column grid (4 columns, `grid-gap`) for heading rows.
 - Headings: `type-h2` in capitals, two-tone where there is an intro (white lead, `text-secondary` rest); a line with the thin plus (`Icon plus`, 30%) for short intros.
 - Cards: outlined, not filled — `rounded-card` + `inset-ring inset-ring-border`, padding `stack-sm`; an accent icon square (`icon-box`) where a card has an icon.
-- Photos: `rounded-card`, `object-cover`; text on photos sits on a shade or veil token. Only the buyer's own pictures; until they arrive, use a "Your photo" placeholder of the right size (copy an existing placeholder and resize it). Never stock, AI or internet images or videos.
+- Photos: `rounded-card`, `object-cover`; text on photos sits on a shade or veil token. Only the buyer's own pictures; until they arrive, use a "Your photo" placeholder of the right size (copy an existing placeholder, resize it and give it a clear name such as `team-photo-placeholder.png`); tell the buyer it must be replaced and list it in the report. Never stock, AI or internet images or videos.
 - Layout per width: desktop (≥ 1200), tablet (≥ 810), phone. Decide all three before coding; phone is one column.
 
 **Motion**

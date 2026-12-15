@@ -40,7 +40,7 @@ const FACTS = [
   { id: "author-social", pattern: /(?:instagram\.com\/liana\.tudakova|linkedin\.com\/in\/liana-tme|threads\.com\/@liana\.tudakova)/g, what: "the template author's social profile" },
   { id: "store", pattern: /lunaui\.co\/code-templates\/[\w-]+/g, what: "link to the template's store page" },
   { id: "to-write", pattern: /TO WRITE[^"`\n]{0,40}/g, what: "text left for you to write" },
-  { id: "numbers", pattern: /98% precision|100,000 dermal points|82% → 96%|\+14% Glow|60% increase in leads/g, what: "made-up number shown as fact" },
+  { id: "numbers", pattern: /98% precision|100,000 dermal points|82% → 96%|\+14% Glow|30% clearer/g, what: "made-up number shown as fact" },
 ];
 
 const rel = (p) => path.relative(root, p).split(path.sep).join("/");

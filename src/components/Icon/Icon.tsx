@@ -2,6 +2,8 @@
  * Sensoria icons (exact outlines from the original site): line icons 24×24 with round caps,
  * and the filled `play` triangle.
  * Size by class (size-icon-sm …), colour = text colour.
+ * The icons are based on Lucide (ISC license) and Phosphor Icons (MIT license, the filled play);
+ * the license texts are in LICENSES.md next to this file.
  */
 type Part = { d: string; at?: [number, number] };
 /* Filled icons (Phosphor "fill" weight, 256×256), used on the play button. */

@@ -48,6 +48,9 @@ The template includes fonts that are **not** covered by this license. Each font 
 
 The license texts are in `src/fonts/` (one `OFL.txt` per font), with the sources listed in `src/fonts/README.md`. Keep them with the project.
 
+## Icons
+Some of the line icons are drawn from **Phosphor Icons** (MIT license) and **Lucide** (ISC license), redrawn on the template's grid. They are not covered by this license; they come under their own open-source licenses, whose texts are in `src/components/Icon/LICENSES.md`. Keep that file with the project.
+
 ## Third-party code
 The template runs on open-source libraries — Next.js, React, Tailwind CSS, marked and others listed in `package.json`. They come under their own licenses (mostly MIT); Luna UI claims no rights in them, and this license does not change their terms.
 

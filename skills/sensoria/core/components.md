@@ -29,7 +29,7 @@ Source: `src/components/`. Reuse these; never rebuild them with plain markup.
 - Everything stops for "reduce motion".
 
 ## LiquidImage (`LiquidImage/`)
-- A full-bleed photo (`object-cover`). On desktop with a mouse the photo flows like liquid where the cursor moves (a small GPU fluid simulation, the original "Liquid Hover", settings `--liquid-*`). Tablet, phone, touch screens and "reduce motion": the plain photo.
+- A full-bleed photo (`object-cover`). On desktop with a mouse the photo flows like liquid where the cursor moves (a small GPU fluid simulation that ripples and smears the picture behind the cursor, settings `--liquid-*`). Tablet, phone, touch screens and "reduce motion": the plain photo.
 - A title marked `data-liquid-blend` in the same section (the hero `h1`) is drawn by the effect itself from the canvas's first frame (it follows the title while it drops and fades in): the photo is inverted under its letters (same look as `mix-blend-difference`) and the real text is made transparent. Reason: a busy WebGL canvas can be drawn on its own layer, where CSS blending no longer sees it and the letters turn plain white. Keep `mix-blend-difference` on the title wrapper too: it is what tablet and phone use. Changing the title's font or text needs no extra work; the mask is redrawn on resize.
 - Never replace it with a video or a static image on desktop, never add a second one on the same screen (it is heavy).
 
@@ -37,7 +37,7 @@ Source: `src/components/`. Reuse these; never rebuild them with plain markup.
 - Smooth mouse-wheel scrolling on every page (`lenis`, strength `--motion-scroll-lerp`, as in the original). Mounted once in `src/app/layout.tsx`. Touch scrolling stays native; off for "reduce motion".
 
 ## Icon (`Icon/`)
-- Icons from the original site: line icons `plus`, `scan-heart`, `scan-search`, `message-question`, `sparkle`, `trend-up`, `send`, and the filled `play` triangle. Round caps, stroke 2 (1.5 for `plus` and `send`). Size by class (`size-icon-*`), colour = text colour. Don't add icons from other sets.
+- Icons from the original design (Phosphor / Lucide based, see `src/components/Icon/LICENSES.md`): line icons `plus`, `scan-heart`, `scan-search`, `message-question`, `sparkle`, `trend-up`, `send`, and the filled `play` triangle. Round caps, stroke 2 (1.5 for `plus` and `send`). Size by class (`size-icon-*`), colour = text colour. Don't add icons from other sets.
 
 ## Tag (`Tag/`)
 - The eyebrow label above (or beside) every section heading, like `[About Us]`. `type-body-bold`. `accent` on dark sections, `white` on photos or accent backgrounds.

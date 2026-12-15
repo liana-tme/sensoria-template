@@ -30,7 +30,7 @@ export const resultsContent: ResultsContent = {
   heading: { text: "Visible", accent: "[in 7 days]" },
   highlight: {
     title: "Visible Progress",
-    quote: "“Thanks to the redesign, we've seen a steady 60% increase in leads.”",
+    quote: "“After 4 weeks my routine finally works, and my skin is 30% clearer.”",
     action: { label: "The Approach", href: "/about" },
   },
   review: {

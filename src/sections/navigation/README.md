@@ -17,4 +17,4 @@ The bar at the top of every page, with the opening menu.
 | `legal` | small links at the bottom |
 
 ## Do not change
-Layout, spacing, colours, text styles and motion. They come from `tokens.css` and keep the bar one-to-one with Sensoria.
+Layout, spacing, colours, text styles and motion. They come from `tokens.css` and keep the bar as designed.
