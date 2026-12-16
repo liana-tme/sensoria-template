@@ -220,6 +220,26 @@ async function makePlaceholder(file) {
 
 /* ---------- report ---------- */
 
+/*
+ * Pages search engines can't find in src/app/sitemap.ts: a page added later and not listed there.
+ * Pages that keep themselves out of search results (robots: index false) are skipped.
+ */
+function sitemapGaps() {
+  const appDir = path.join(root, "src/app");
+  const sitemapFile = path.join(appDir, "sitemap.ts");
+  if (!fs.existsSync(sitemapFile)) return ["src/app/sitemap.ts is missing"];
+  const sitemap = fs.readFileSync(sitemapFile, "utf8");
+  const gaps = [];
+  for (const file of walk(appDir).filter((f) => /\/page\.(tsx|ts|mdx)$/.test(f))) {
+    if (/index:\s*false/.test(fs.readFileSync(file, "utf8"))) continue;
+    const route = "/" + rel(path.dirname(file)).replace(/^src\/app\/?/, "").split("/").filter((s) => s && !/^\(.*\)$/.test(s)).join("/");
+    const dynamic = route.indexOf("[");
+    const listed = dynamic === -1 ? sitemap.includes(`"${route}"`) : sitemap.includes(route.slice(0, dynamic));
+    if (!listed) gaps.push(route);
+  }
+  return gaps;
+}
+
 function check(samples) {
   const now = snapshot();
   const sampleTexts = new Set(samples.texts.map((t) => `${t.file}\u0000${t.text}`));
@@ -263,7 +283,8 @@ function check(samples) {
   const sharePath = shareFile ? `src/app/${shareFile}` : null;
   const shareImage = !sharePath ? "missing" : placeholders.includes(sharePath) ? "placeholder" : rasters.includes(sharePath) ? "template" : "yours";
   const blockers = rasters.length + logos.length + videos.length + placeholders.length + legalSamples.length + facts.length + jobs.length;
-  return { rasters, logos, videos, placeholders, texts, docs, jobs, legalSamples, facts, brandFiles, favicon, shareImage, blockers };
+  const sitemapMissing = sitemapGaps();
+  return { rasters, logos, videos, placeholders, texts, docs, jobs, legalSamples, facts, brandFiles, favicon, shareImage, sitemapMissing, blockers };
 }
 
 function print(r) {
@@ -317,7 +338,10 @@ function print(r) {
   const siteUrlSet =
     Boolean(process.env.NEXT_PUBLIC_SITE_URL) ||
     fs.readdirSync(root).some((f) => /^\.env/.test(f) && /^\s*NEXT_PUBLIC_SITE_URL\s*=\s*\S+/m.test(fs.readFileSync(path.join(root, f), "utf8")));
-  line(`  Site address for link previews: ${siteUrlSet ? "set (NEXT_PUBLIC_SITE_URL)" : "automatic on Vercel — publishing elsewhere? set NEXT_PUBLIC_SITE_URL to your address (see README), or link previews won't show"}`);
+  line(`  Site address (link previews, sitemap, canonical addresses): ${siteUrlSet ? "set (NEXT_PUBLIC_SITE_URL)" : "automatic on Vercel — publishing elsewhere? set NEXT_PUBLIC_SITE_URL to your address (see README), or link previews and the sitemap won't point to your domain"}`);
+  line();
+  line("Search engines");
+  line(`  Pages missing from the sitemap (src/app/sitemap.ts): ${r.sitemapMissing.length ? r.sitemapMissing.join(", ") : "none"}`);
 }
 
 /* ---------- main ---------- */

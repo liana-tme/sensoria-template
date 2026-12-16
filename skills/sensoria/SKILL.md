@@ -29,6 +29,7 @@ Sensoria is a website template by Luna UI (Next.js, TypeScript, Tailwind CSS): a
 - Launch / "is my site ready?" → `launch-check.md` (`npm run launch-check`). Don't wait to be asked: mention it in the first conversation, run it before any deploy or publish, and after each finished task say in one line what is still from the template.
 - **Everything in the template — texts, reviews, numbers, jobs, articles, contacts — is an example.** Never present it as the buyer's. **The template ships without photos and videos:** every picture is a "Your photo" placeholder and video blocks show their poster; only the buyer's own pictures and videos go in — never stock, AI or internet media.
 - Always: values only from `src/styles/tokens.css`; never change the existing rules in `core/` (new sections add their own).
+- **Search engines and security are built in — keep them.** The site address (`src/lib/site.ts`) feeds link previews, each page's canonical address, `/sitemap.xml` and `/robots.txt`; a new page goes into `pages` in `src/app/sitemap.ts`. Security headers live in `next.config.ts`; every form starts with the hidden spam trap (`<input {...spamTrap} />`). The site needs no secret keys: never put one in the code, in a `NEXT_PUBLIC_` variable or in the chat. After launch (Google, updates): `launch-check.md`.
 
 **Files**
 - `core/` — rules that keep Sensoria looking like Sensoria. Don't change them; new sections add their own file.

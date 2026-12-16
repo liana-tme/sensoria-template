@@ -31,7 +31,8 @@ The photos and videos on the template's live preview are for demonstration only 
    - the "Get template" button in the menu and the plan buttons: they are empty placeholders — the buyer's real links, or remove them;
    - the footer credit "Created by Liana Tudakova": the buyer may keep or remove it (`LICENSE.md`) — ask once;
    - legal pages: the buyer's own documents, reviewed by a lawyer;
-   - every button and link leads to the buyer's real pages, store or e-mail.
+   - every button and link leads to the buyer's real pages, store or e-mail;
+   - search engines: every page is in the sitemap (the check lists missing ones); on Vercel the buyer's own domain becomes the production address once connected, and link previews, canonical addresses and the sitemap follow it — the `.vercel.app` copy is not counted as a second site.
 3. Never edit `skills/sensoria/launch/samples.json` and never run `--author-make-samples` — that file is the template's reference.
 
 ## Putting the site online (Vercel)
@@ -42,6 +43,12 @@ When the buyer decides to publish — after the check, with blockers fixed or kn
 4. Their own domain: Vercel → the project → **Settings → Domains**; they add the DNS records at their domain registrar (you explain which ones Vercel shows).
 Another host: it must run Next.js; set `NEXT_PUBLIC_SITE_URL` to the site's address there (README §5).
 If the buyer insists on publishing with blockers, say once, plainly, what will be visible to visitors (template photos may not be published at all — replace them with placeholders first), then respect their decision.
+
+## After launch — search and updates
+Tell the buyer once, when the site is live, in plain words:
+- **Google:** add the site to [Google Search Console](https://search.google.com/search-console) (they sign in themselves) and submit `https://<their domain>/sitemap.xml`. Bing Webmaster Tools works the same way.
+- **Updates:** code doesn't update itself. About once a month, or when GitHub or Vercel warns about a security issue, offer to update: `npm outdated`, then update `next`, `react` and `react-dom` within the same major version, `npm run build`, check the pages, publish. A major version (e.g. Next.js 16 → 17) is a separate task — propose it, never do it unasked. Suggest turning on Dependabot alerts in their GitHub repository (Settings → Advanced Security); they click it themselves.
+- **Keys:** the site needs no secret keys. If the buyer later adds a service that has one, it goes into Vercel → Settings → Environment Variables, without the `NEXT_PUBLIC_` prefix (those are visible to every visitor) — never into the code or the chat.
 
 ## How to report to the buyer
 Plain words, no file paths unless asked, no technical names. Group by page, most important first:

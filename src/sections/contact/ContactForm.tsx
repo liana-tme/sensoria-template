@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { Field } from "@/components/Form/Field";
 import { SubmitButton } from "@/components/Form/SubmitButton";
-import { useStaticForm } from "@/components/Form/useStaticForm";
+import { spamTrap, useStaticForm } from "@/components/Form/useStaticForm";
 import type { ContactContent } from "./content";
 
 export function ContactForm({ form }: { form: ContactContent["form"] }) {
@@ -29,6 +29,7 @@ export function ContactForm({ form }: { form: ContactContent["form"] }) {
       method="post"
       className="flex flex-col gap-form-bottom"
     >
+      <input {...spamTrap} />
       <div className="flex flex-col gap-form-gap">
         <Field name="Name" label={fields.name.label} placeholder={fields.name.placeholder} required />
         <Field name="Email" type="email" label={fields.email.label} placeholder={fields.email.placeholder} required />

@@ -7,7 +7,7 @@
  */
 import { Field } from "@/components/Form/Field";
 import { SubmitButton } from "@/components/Form/SubmitButton";
-import { useStaticForm } from "@/components/Form/useStaticForm";
+import { spamTrap, useStaticForm } from "@/components/Form/useStaticForm";
 import type { JobContent } from "./content";
 
 export function ApplyForm({ apply, position }: { apply: JobContent["apply"]; position: string }) {
@@ -19,6 +19,7 @@ export function ApplyForm({ apply, position }: { apply: JobContent["apply"]; pos
   const { fields } = apply;
   return (
     <form onSubmit={onSubmit} action={apply.action || undefined} method="post" className="flex flex-col gap-form-gap">
+      <input {...spamTrap} />
       <input type="hidden" name="Position" value={position} />
       <div className="flex flex-col gap-form-gap">
         <Field name="Name" label={fields.name.label} placeholder={fields.name.placeholder} required />

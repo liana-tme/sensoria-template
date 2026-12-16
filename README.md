@@ -102,6 +102,8 @@ The easiest way is [Vercel](https://vercel.com): put the project in your own Git
 npm run build   # check that the site builds without errors
 ```
 
+**After publishing:** connect your own domain (Vercel → Settings → Domains): link previews, the sitemap and each page's main address switch to it by themselves. Add the site to [Google Search Console](https://search.google.com/search-console) and submit `/sitemap.xml`. Code doesn't update itself: about once a month ask your AI assistant to "update the site's dependencies".
+
 ## What's inside
 
 ```

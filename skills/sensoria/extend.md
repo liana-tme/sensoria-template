@@ -29,6 +29,7 @@ Every page has the same frame — never leave a part out, never build your own v
 - **Get Started** (`src/sections/get-started`: the accent word strip and the form block) right above the footer.
 - **Footer** (`src/sections/footer`) at the bottom. Link the new page from the menu (`navigation/content.ts`) or the footer if the buyer wants it findable.
 - A page = `src/app/<address>/page.tsx` with `metadata` (title `"<Brand> — <Page>"`, description); it only puts sections in order (look at `src/app/contact/page.tsx`).
+- Add the new address to `pages` in `src/app/sitemap.ts`. A page that shouldn't show in search results (a thank-you page) gets `robots: { index: false }` in its `metadata` instead. A new form starts with `<input {...spamTrap} />` (`useStaticForm`).
 - One `h1` per page. Section headings `h2`, card titles `h3`. Pick the look with the `type-*` style, not with the tag.
 - If the buyer's brand differs from Sensoria, use their brand on the new page and offer, once, to rename the rest of the site (logo, texts, titles) as a separate step.
 

@@ -6,13 +6,14 @@
  */
 import { Field } from "@/components/Form/Field";
 import { SubmitButton } from "@/components/Form/SubmitButton";
-import { useStaticForm } from "@/components/Form/useStaticForm";
+import { spamTrap, useStaticForm } from "@/components/Form/useStaticForm";
 import type { GetStartedContent } from "./content";
 
 export function CtaForm({ form }: { form: GetStartedContent["form"] }) {
   const { state, onSubmit } = useStaticForm({ action: form.action, fallbackEmail: form.fallbackEmail, subject: form.subject });
   return (
     <form onSubmit={onSubmit} action={form.action || undefined} method="post" className="flex flex-col gap-form-gap">
+      <input {...spamTrap} />
       <div className="flex flex-col gap-form-gap">
         <Field name="Name" label={form.fields.name.label} placeholder={form.fields.name.placeholder} required />
         <Field name="Email" type="email" label={form.fields.email.label} placeholder={form.fields.email.placeholder} required />
